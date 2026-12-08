@@ -1025,9 +1025,9 @@
     if (!requirePro('Fixing every page and exporting a new PDF is a Pro tool.')) return;
     if (!pf.file) return;
     const button = $('#fixButton');
+    const label = $('#fixButton .btn-label');
     button.disabled = true;
-    const original = button.textContent;
-    button.textContent = 'Fixing page 1 of ' + pf.pages.length;
+    label.textContent = 'Fixing page 1 of ' + pf.pages.length;
     try {
       const src = await pf.file.arrayBuffer();
       const source = await PDFLib.PDFDocument.load(src);
@@ -1041,7 +1041,7 @@
       const availH = targetH - inset * 2;
       let moved = 0;
       for (let i = 0; i < source.getPageCount(); i++) {
-        button.textContent = 'Fixing page ' + (i + 1) + ' of ' + source.getPageCount();
+        label.textContent = 'Fixing page ' + (i + 1) + ' of ' + source.getPageCount();
         if (i % 3 === 0) await tick();
         const srcPage = source.getPage(i);
         const size = srcPage.getSize();
@@ -1098,7 +1098,7 @@
       $('#licenseState').textContent = 'The fix stopped: ' + (err && err.message ? err.message : 'the PDF writer failed') + '. The original file is untouched.';
     } finally {
       button.disabled = false;
-      button.textContent = original;
+      label.textContent = 'Fix all pages to the safe area';
     }
   }
 

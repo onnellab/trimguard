@@ -112,10 +112,11 @@ button:disabled, input:disabled { cursor: not-allowed; }
 .btn-quiet:hover { background: rgba(232, 236, 233, 0.06); border-color: rgba(232, 236, 233, 0.28); }
 .btn-solid { background: var(--text); border-color: var(--text); color: var(--ink); }
 .btn-solid:hover { background: #ffffff; border-color: #ffffff; }
-.btn[data-pro].is-locked::after {
-  content: "Pro"; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
-  padding: 2px 5px; margin-left: 2px; border: 1px solid currentColor; border-radius: 2px; opacity: 0.75;
+.pro-chip {
+  display: none; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+  padding: 2px 5px; margin-left: 8px; border: 1px solid currentColor; border-radius: 2px; opacity: 0.75;
 }
+.btn[data-pro].is-locked .pro-chip { display: inline-block; }
 .link-btn {
   background: none; border: 0; padding: 0; margin: 0;
   font: inherit; color: var(--text); text-decoration: underline;
