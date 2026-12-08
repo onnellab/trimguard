@@ -8,12 +8,19 @@
 - Gumroad product drafted: `akinstun.gumroad.com/l/trimguard-pro`, $14, product_id `sxgzFjgAHvcxcwRrGkIBOQ==`, License key block in the content so every sale issues a key. The app verifies with `/v2/licenses/verify` using `product_id`.
 - Memory record: `onnellab-memory` project `trimguard`, key `mvp-live-status-and-gumroad-licensing`.
 
+## Live
+
+- `https://onnellab.com/trimguard/` (Pages on branch `main`, `/ (root)`). `onnellab.github.io/trimguard/` 301s here because the account has a custom domain on the user site.
+- Checked on the live address: cover PDF detected as a cover spread with the guides drawn, report row and header aligned, no console errors, license verify against Gumroad answers a wrong key with "That key was not recognised".
+
 ## Waiting on the account owner
 
-1. Turn on Pages: `https://github.com/onnellab/trimguard/settings/pages` -> Source: Deploy from a branch -> Branch `main`, folder `/ (root)` -> Save.
-   The account custom domain redirects every project site, so the address will be `https://onnellab.com/trimguard/` (`onnellab.github.io/trimguard/` 301s to it).
-2. Decide whether to publish the Gumroad product. It stays a draft until then, and a draft shows "This product is not currently for sale".
-3. After the first real sale, confirm the positive license path with the buyer key. Wrong keys and demo mode were tested; a valid key needs one purchase.
+1. Decide whether to publish the Gumroad product. It stays a draft until then, and a draft shows "This product is not currently for sale".
+2. After the first real sale, confirm the positive license path with the buyer key. Wrong keys and demo mode were tested; a valid key needs one purchase.
+
+## Gumroad note
+
+`/v2/licenses/verify` answers a licence that does not exist with HTTP 404 and a JSON body `{"success":false,...}`, so the client must read the body before treating a non 200 as a transport failure.
 
 ## Nice to have before publishing
 
