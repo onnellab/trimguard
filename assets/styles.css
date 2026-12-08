@@ -170,7 +170,7 @@ button:disabled, input:disabled { cursor: not-allowed; }
   align-items: start;
 }
 
-.controls { display: flex; flex-direction: column; gap: 22px; }
+.controls { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 
 .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; border: 0; padding: 0; margin: 0; }
 .field > label, .field > legend {
@@ -449,6 +449,9 @@ dialog::backdrop { background: rgba(6, 9, 11, 0.72); }
   .local-note { display: none; }
   .spec-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .figure-list { grid-template-columns: minmax(0, 1fr); }
+  .figure-list dd { white-space: normal; text-align: left; }
+  .figure-list .sub { text-align: left; }
+  .figure-list > div { padding: 12px 0; }
   .intro-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .limits-grid { grid-template-columns: minmax(0, 1fr); }
   .foot-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
