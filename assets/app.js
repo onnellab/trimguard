@@ -46,6 +46,10 @@
 
   const pro = { active: false, demo: false, key: '', email: '' };
 
+  window.__tgErrors = [];
+  window.addEventListener('error', (e) => window.__tgErrors.push(String(e.message)));
+  window.addEventListener('unhandledrejection', (e) => window.__tgErrors.push('rejection: ' + String(e.reason)));
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
@@ -150,6 +154,17 @@
     state.gutter = els.gutterSide.value;
     persistSpec();
     renderSpec();
+    refreshPreflight();
+  }
+
+  function refreshPreflight() {
+    if (!pf.doc) return;
+    pf.spec = spec();
+    pf.mode = detectMode();
+    buildReport();
+    drawOverlay();
+    updateCaption();
+    measureInk(pf.current, pf.token);
   }
 
   function setView(view) {
@@ -160,6 +175,7 @@
     els.tabCover.classList.toggle('is-active', view === 'cover');
     els.tabPage.classList.toggle('is-active', view === 'page');
     renderSpec();
+    refreshPreflight();
   }
 
   /* ---------- figures ---------- */
@@ -168,7 +184,7 @@
     return '<div' + (flag ? ' class="is-flag"' : '') + '>'
       + '<dt>' + label + '</dt>'
       + '<dd>' + value + '</dd>'
-      + (sub ? '<p class="sub">' + sub + '</p>' : '')
+      + (sub ? '<dd class="sub">' + sub + '</dd>' : '')
       + '</div>';
   }
 
@@ -239,7 +255,7 @@
   function svgText(x, y, text, opts) {
     const o = opts || {};
     return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.anchor || 'middle') + '"'
-      + ' font-family="IBM Plex Mono, monospace" font-size="' + (o.size || 0.3) + '"'
+      + ' font-family="IBM Plex Mono, monospace" font-size="' + (o.size || 0.44) + '"'
       + ' fill="' + (o.fill || '#5d6560') + '"'
       + (o.rotate ? ' transform="rotate(' + o.rotate + ' ' + x + ' ' + y + ')"' : '')
       + '>' + text + '</text>';
@@ -258,16 +274,16 @@
     return seg.join('');
   }
 
-  function dimensionH(x1, x2, y, label) {
+  function dimensionH(x1, x2, y, label, fs) {
     return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + x1 + ' ' + (y - 0.07) + 'V' + (y + 0.07)
       + 'M' + x2 + ' ' + (y - 0.07) + 'V' + (y + 0.07) + '" stroke="#5d6560" stroke-width="0.008" fill="none"/>'
-      + svgText((x1 + x2) / 2, y + 0.32, label, { size: 0.3 });
+      + svgText((x1 + x2) / 2, y + 0.34, label, { size: fs });
   }
 
-  function dimensionV(x, y1, y2, label) {
+  function dimensionV(x, y1, y2, label, fs) {
     return '<path d="M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 0.07) + ' ' + y1 + 'H' + (x + 0.07)
       + 'M' + (x - 0.07) + ' ' + y2 + 'H' + (x + 0.07) + '" stroke="#5d6560" stroke-width="0.008" fill="none"/>'
-      + svgText(x + 0.16, (y1 + y2) / 2, label, { size: 0.3, rotate: -90, anchor: 'middle' });
+      + svgText(x + 0.18, (y1 + y2) / 2, label, { size: fs, rotate: -90, anchor: 'middle' });
   }
 
   function coverDiagram(s) {
@@ -281,6 +297,7 @@
     const foldA = tx + (tw - s.spine) / 2;
     const foldB = foldA + s.spine;
     const safeIn = SAFE_COVER;
+    const fs = W * 0.0285;
     const parts = [];
 
     parts.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cover spread diagram for '
@@ -306,21 +323,21 @@
     if (bc.x > tx + 0.2) {
       parts.push('<rect x="' + bc.x + '" y="' + bc.y + '" width="' + bc.w + '" height="' + bc.h
         + '" fill="none" stroke="#e0a41c" stroke-width="0.012" stroke-dasharray="0.05 0.05"/>');
-      parts.push(svgText(bc.x + bc.w / 2, bc.y + bc.h / 2, 'barcode', { size: 0.26, fill: '#a2760f' }));
+      parts.push(svgText(bc.x + bc.w / 2, bc.y + bc.h / 2, 'barcode', { size: fs * 0.95, fill: '#a2760f' }));
     }
 
     parts.push(cropMarks(tx, ty, tw, th, 0.3));
 
-    parts.push(svgText(tx + (foldA - tx) / 2, ty + th / 2, 'back cover', { size: 0.3 }));
-    parts.push(svgText(foldB + (tx + tw - foldB) / 2, ty + th / 2, 'front cover', { size: 0.3 }));
-    parts.push(svgText((foldA + foldB) / 2, y - 0.16, 'spine ' + inFmt(s.spine) + ' in', { size: 0.28, fill: '#a8245c' }));
+    parts.push(svgText(tx + (foldA - tx) / 2, ty + th / 2, 'back cover', { size: fs }));
+    parts.push(svgText(foldB + (tx + tw - foldB) / 2, ty + th / 2, 'front cover', { size: fs }));
+    parts.push(svgText((foldA + foldB) / 2, y - 0.12, 'spine ' + inFmt(s.spine) + ' in', { size: fs * 0.92, fill: '#a8245c' }));
     parts.push('<path d="M' + foldA + ' ' + (y - 0.06) + 'V' + (ty - 0.02) + 'M' + foldB + ' ' + (y - 0.06) + 'V' + (ty - 0.02)
       + '" stroke="#a8245c" stroke-width="0.008"/>');
 
-    parts.push(dimensionH(x, x + s.coverW, y + s.coverH + 0.26,
-      in2(s.coverW) + ' in wide · ' + px(s.coverW) + ' px at 300 DPI'));
-    parts.push(dimensionV(x + s.coverW + 0.3, y, y + s.coverH,
-      in2(s.coverH) + ' in tall'));
+    parts.push(dimensionH(x, x + s.coverW, y + s.coverH + 0.34,
+      in2(s.coverW) + ' in wide, ' + px(s.coverW) + ' px at 300 DPI', fs));
+    parts.push(dimensionV(x + s.coverW + 0.34, y, y + s.coverH,
+      in2(s.coverH) + ' in tall', fs));
 
     parts.push('</svg>');
     return parts.join('');
@@ -341,6 +358,7 @@
     const gut = s.gutter;
     const boxL = tx + (insideLeft ? gut : out);
     const boxR = tx + tw - (insideLeft ? out : gut);
+    const fs = W * 0.03;
     const parts = [];
 
     parts.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Interior page diagram for '
@@ -368,11 +386,11 @@
     parts.push(cropMarks(tx, ty, tw, th, 0.3));
 
     parts.push(svgText(gutterRect.x + gutterRect.w / 2, ty + th / 2, 'gutter ' + inFmt(gut) + ' in',
-      { size: 0.26, rotate: -90, fill: '#a2760f' }));
+      { size: fs * 0.85, rotate: -90, fill: '#a2760f' }));
 
-    parts.push(dimensionH(x, x + s.intW, y + s.intH + 0.26,
-      inFmt(s.intW) + ' in · ' + px(s.intW) + ' px at 300 DPI'));
-    parts.push(dimensionV(x + s.intW + 0.28, y, y + s.intH, inFmt(s.intH) + ' in'));
+    parts.push(dimensionH(x, x + s.intW, y + s.intH + 0.34,
+      inFmt(s.intW) + ' in, ' + px(s.intW) + ' px at 300 DPI', fs));
+    parts.push(dimensionV(x + s.intW + 0.34, y, y + s.intH, inFmt(s.intH) + ' in', fs));
 
     parts.push('</svg>');
     return parts.join('');
@@ -380,7 +398,7 @@
 
   function renderSpec() {
     const s = spec();
-    els.sheetMeta.textContent = in2(s.trimW) + ' × ' + in2(s.trimH) + ' in · ' + s.pages + ' pages · '
+    els.sheetMeta.textContent = in2(s.trimW) + ' × ' + in2(s.trimH) + ' in, ' + s.pages + ' pages, '
       + s.paper.label.replace(' on ', ' / ');
     els.diagram.innerHTML = state.view === 'cover' ? coverDiagram(s) : pageDiagram(s);
     renderFigures(s);
@@ -521,6 +539,7 @@
   }
 
   function showError(title, body) {
+    $('#drop').hidden = false;
     $('#dropIdle').hidden = true;
     $('#dropBusy').hidden = true;
     $('#dropError').hidden = false;
@@ -621,8 +640,8 @@
     const e = expected();
     const rows = pf.pages.map((p) => {
       const st = pageStatus(p);
-      const diff = (st.dw === 0 && st.dh === 0) ? '0.000'
-        : (st.dw >= 0 ? '+' : '') + st.dw.toFixed(3) + ' / ' + (st.dh >= 0 ? '+' : '') + st.dh.toFixed(3);
+      const d = Math.abs(st.dw) >= Math.abs(st.dh) ? st.dw : st.dh;
+      const diff = Math.abs(d) < 0.0005 ? '0' : (d > 0 ? '+' : '') + d.toFixed(3);
       const locked = !pro.active && p.n > FREE_PAGES;
       return '<tr' + (p.n === pf.current ? ' class="is-current"' : '') + '>'
         + '<td><button type="button" class="page-btn" data-page="' + p.n + '"'
@@ -631,16 +650,19 @@
         + '<span>' + p.n + '</span>'
         + '<span>' + p.w.toFixed(3) + '</span>'
         + '<span>' + p.h.toFixed(3) + '</span>'
+        + '<span>' + diff + '</span>'
         + '<span class="status ' + st.kind + '">' + st.text + '</span>'
         + '</button></td></tr>';
     });
     $('#reportBody').innerHTML = rows.join('');
     const bad = pf.pages.filter((p) => pageStatus(p).kind === 'bad').length;
     const warn = pf.pages.filter((p) => pageStatus(p).kind === 'warn').length;
-    $('#reportTitle').textContent = 'Page report · ' + pf.pages.length + ' page' + (pf.pages.length === 1 ? '' : 's');
+    $('#reportTitle').textContent = 'Page report, ' + pf.pages.length + ' page' + (pf.pages.length === 1 ? '' : 's');
+    const sizeNote = bad ? bad + ' page' + (bad === 1 ? ' is' : 's are') + ' not the size the spec asks for'
+      : (warn ? warn + ' page' + (warn === 1 ? ' is' : 's are') + ' slightly off the spec' : 'every page matches the spec');
+    const lockNote = pro.active ? '' : ' Rows ' + (FREE_PAGES + 1) + ' to ' + pf.pages.length + ' open with Pro.';
     $('#reportSub').textContent = e.label + ' spec ' + e.w.toFixed(3) + ' × ' + e.h.toFixed(3) + ' in. '
-      + (bad ? bad + ' wrong size' : 'No page is the wrong size')
-      + (warn ? ', ' + warn + ' off spec' : '') + '.';
+      + sizeNote.charAt(0).toUpperCase() + sizeNote.slice(1) + '.' + (pf.pages.length > FREE_PAGES ? lockNote : '');
     $$('.page-btn').forEach((b) => {
       b.addEventListener('click', () => {
         const n = Number(b.dataset.page);
@@ -651,6 +673,39 @@
         showPage(n);
       });
     });
+    renderSuggestion();
+  }
+
+  function near(a, b) { return Math.abs(a - b) <= TOL; }
+
+  function matchSuggestion() {
+    const first = pf.pages[0];
+    if (!first) return null;
+    const s = pf.spec || spec();
+    for (const t of TRIMS) {
+      if (near(first.w, t.w) && near(first.h, t.h)) {
+        return { trim: t.id, bleed: false, pages: pf.pages.length, label: 'Set the spec to ' + in2(t.w) + ' × ' + in2(t.h) + ' in, no bleed, ' + pf.pages.length + ' pages' };
+      }
+      if (near(first.w, t.w + BLEED) && near(first.h, t.h + BLEED * 2)) {
+        return { trim: t.id, bleed: true, pages: pf.pages.length, label: 'Set the spec to ' + in2(t.w) + ' × ' + in2(t.h) + ' in with bleed, ' + pf.pages.length + ' pages' };
+      }
+    }
+    void s;
+    return null;
+  }
+
+  function renderSuggestion() {
+    const button = $('#matchButton');
+    const suggestion = matchSuggestion();
+    const s = pf.spec || spec();
+    const already = suggestion && suggestion.trim === state.trim && suggestion.bleed === state.bleed && suggestion.pages === s.pages;
+    pf.suggestion = suggestion;
+    if (!suggestion || already) {
+      button.hidden = true;
+      return;
+    }
+    button.hidden = false;
+    button.textContent = suggestion.label;
   }
 
   /* ---------- rendering ---------- */
@@ -807,7 +862,7 @@
     }
 
     const edge = pf.mode === 'cover' ? 'Cover spread' : 'Interior page';
-    label(edge + ' · ' + (s.bleed ? 'bleed on' : 'no bleed'), 0.06, dims.h - 0.1, '#3b4441');
+    label(edge + ', ' + (s.bleed ? 'bleed on' : 'no bleed'), 0.06, dims.h - 0.1, '#3b4441');
   }
 
   function guideInputs() { return $$('#guideToggles input'); }
@@ -822,7 +877,7 @@
       p.w.toFixed(3) + ' × ' + p.h.toFixed(3) + ' in',
       st.kind === 'ok' ? 'matches the ' + e.label + ' spec' : st.text + ' against ' + e.w.toFixed(3) + ' × ' + e.h.toFixed(3) + ' in'
     ];
-    $('#viewerCaption').textContent = bits.join(' · ');
+    $('#viewerCaption').textContent = bits.join(', ');
   }
 
   /* ---------- ink measurement ---------- */
@@ -874,8 +929,12 @@
     const ct = ink.y0 - trim.y;
     const cb = (trim.y + trim.h) - ink.y1;
     const min = Math.min(cl, cr, ct, cb);
-    if (min < -0.005) return 'runs past the trim on ' + (min === cl ? 'left' : min === cr ? 'right' : min === ct ? 'top' : 'bottom');
     const side = min === cl ? 'left' : min === cr ? 'right' : min === ct ? 'top' : 'bottom';
+    if (min < -0.005) {
+      if (pf.mode === 'cover') return 'full bleed, ink reaches the page edge';
+      const outsideEdge = side === 'top' || side === 'bottom' || ((side === 'left') !== insideLeft);
+      return outsideEdge ? 'bleed art on the ' + side + ' edge' : 'ink crosses the gutter trim';
+    }
     const need = pf.mode === 'cover' ? 0.25
       : (side === 'left' || side === 'right')
         ? ((side === 'left') === insideLeft ? s.gutter : s.outside)
@@ -978,7 +1037,7 @@
       const inset = SAFE_INTERIOR * 72;
       const availW = targetW - inset * 2;
       const availH = targetH - inset * 2;
-      let scaled = 0;
+      let moved = 0;
       for (let i = 0; i < source.getPageCount(); i++) {
         button.textContent = 'Fixing page ' + (i + 1) + ' of ' + source.getPageCount();
         if (i % 3 === 0) await tick();
@@ -987,19 +1046,32 @@
         let ink = null;
         try { ink = await scanInk(i + 1); } catch (e) { ink = null; }
         const dims = { w: size.width / 72, h: size.height / 72 };
+        const insideLeft = s.gutterSide === 'left';
+        const targetWIn = targetW / 72;
+        const targetHIn = targetH / 72;
+        const exactTarget = near(dims.w, targetWIn) && near(dims.h, targetHIn);
+        const trimOnly = near(dims.w, s.trimW) && near(dims.h, s.trimH) && b > 0;
         let scale = 1, dx = 0, dy = 0;
-        const hasMargin = ink && (ink.x1 - ink.x0) < dims.w - 0.02 && (ink.y1 - ink.y0) < dims.h - 0.02;
-        if (hasMargin) {
-          const inkW = (ink.x1 - ink.x0) * 72;
-          const inkH = (ink.y1 - ink.y0) * 72;
-          scale = Math.min(availW / inkW, availH / inkH, 1);
-          const inkLeft = ink.x0 * 72;
-          const inkBottom = (dims.h - ink.y1) * 72;
-          const targetInkW = inkW * scale;
-          const targetInkH = inkH * scale;
-          dx = inset + (availW - targetInkW) / 2 - inkLeft * scale;
-          dy = inset + (availH - targetInkH) / 2 - inkBottom * scale;
-          if (scale < 0.999) scaled++;
+        if (!exactTarget && trimOnly) {
+          dx = (insideLeft ? 0 : b) * 72;
+          dy = b * 72;
+          moved++;
+        } else if (!exactTarget) {
+          const hasMargin = ink && (ink.x1 - ink.x0) < dims.w - 0.02 && (ink.y1 - ink.y0) < dims.h - 0.02;
+          const insetIn = inset / 72;
+          const alreadyClear = ink
+            && ink.x0 >= insetIn - 0.005 && ink.x1 <= targetWIn - insetIn + 0.005
+            && ink.y0 >= insetIn - 0.005 && ink.y1 <= targetHIn - insetIn + 0.005;
+          if (hasMargin && !alreadyClear) {
+            const inkW = (ink.x1 - ink.x0) * 72;
+            const inkH = (ink.y1 - ink.y0) * 72;
+            scale = Math.min(availW / inkW, availH / inkH, 1);
+            const inkLeft = ink.x0 * 72;
+            const inkBottom = (dims.h - ink.y1) * 72;
+            dx = inset + (availW - inkW * scale) / 2 - inkLeft * scale;
+            dy = inset + (availH - inkH * scale) / 2 - inkBottom * scale;
+            moved++;
+          }
         }
         const embedded = await out.embedPage(srcPage, { left: 0, bottom: 0, right: size.width, top: size.height });
         const page = out.addPage([targetW, targetH]);
@@ -1015,9 +1087,11 @@
       const bytes = await out.save();
       const name = 'trimguard_fixed_' + s.trim.id + '_' + s.pages + 'p.pdf';
       download(new Blob([bytes], { type: 'application/pdf' }), name);
-      $('#licenseState').textContent = 'Fixed PDF saved: ' + name + '. ' + scaled + ' page'
-        + (scaled === 1 ? '' : 's') + ' scaled into the ' + SAFE_INTERIOR + ' in safe area, every page set to '
-        + (s.trimW + b) + ' × ' + (s.trimH + b * 2) + ' in.';
+      $('#licenseState').textContent = 'Fixed PDF saved: ' + name + '. ' + (moved
+        ? moved + ' page' + (moved === 1 ? '' : 's') + ' moved into the ' + SAFE_INTERIOR + ' in safe area'
+        : 'every page already sat inside the ' + SAFE_INTERIOR + ' in safe area')
+        + ', all pages set to ' + (Math.round((s.trimW + b) * 1000) / 1000) + ' × '
+        + (Math.round((s.trimH + b * 2) * 1000) / 1000) + ' in.';
     } catch (err) {
       $('#licenseState').textContent = 'The fix stopped: ' + (err && err.message ? err.message : 'the PDF writer failed') + '. The original file is untouched.';
     } finally {
@@ -1051,6 +1125,17 @@
 
   async function templatePdf() {
     if (!requirePro('Cover templates are a Pro export.')) return;
+    const stateEl = $('#licenseState');
+    stateEl.textContent = 'Building the cover template';
+    try {
+      const name = await buildTemplatePdf();
+      stateEl.textContent = 'Cover template saved: ' + name;
+    } catch (err) {
+      stateEl.textContent = 'The template export stopped: ' + (err && err.message ? err.message : 'the PDF writer failed') + '.';
+    }
+  }
+
+  async function buildTemplatePdf() {
     const s = spec();
     const g = coverGeometry(s);
     const { PDFDocument, rgb } = PDFLib;
@@ -1087,11 +1172,15 @@
     text('fold', g.foldA - 12, g.trim.y + g.trim.h / 2, 6, pink);
     doc.setTitle('TrimGuard cover template ' + s.trim.id + ' ' + s.pages + 'p');
     const bytes = await doc.save();
-    download(new Blob([bytes], { type: 'application/pdf' }), 'trimguard_cover_' + s.trim.id + '_' + s.pages + 'p.pdf');
+    const name = 'trimguard_cover_' + s.trim.id + '_' + s.pages + 'p.pdf';
+    download(new Blob([bytes], { type: 'application/pdf' }), name);
+    return name;
   }
 
   async function templatePng() {
     if (!requirePro('Cover templates are a Pro export.')) return;
+    const stateEl = $('#licenseState');
+    stateEl.textContent = 'Rendering the PNG at 300 DPI';
     const s = spec();
     const g = coverGeometry(s);
     const dpi = 300;
@@ -1130,7 +1219,13 @@
     ctx.fillText('TrimGuard ' + in2(s.coverW) + ' x ' + in2(s.coverH) + ' in, spine ' + inFmt(s.spine) + ' in', 0.18 * dpi, 0.3 * dpi);
     ctx.restore();
     c.toBlob((blob) => {
-      if (blob) download(blob, 'trimguard_cover_' + s.trim.id + '_' + s.pages + 'p.png');
+      const name = 'trimguard_cover_' + s.trim.id + '_' + s.pages + 'p.png';
+      if (blob) {
+        download(blob, name);
+        stateEl.textContent = 'Cover template saved: ' + name;
+      } else {
+        stateEl.textContent = 'The PNG could not be written in this browser. Try the PDF template instead.';
+      }
     }, 'image/png');
   }
 
@@ -1147,8 +1242,8 @@
     els.pages.addEventListener('blur', () => { els.pages.value = String(state.pages); });
     [els.bleedYes, els.bleedNo].forEach((r) => r.addEventListener('change', onSpecChange));
     els.gutterSide.addEventListener('change', onSpecChange);
-    $('#pagesDown').addEventListener('click', () => { state.pages = clamp(state.pages - 2, 4, 1000); els.pages.value = String(state.pages); persistSpec(); renderSpec(); });
-    $('#pagesUp').addEventListener('click', () => { state.pages = clamp(state.pages + 2, 4, 1000); els.pages.value = String(state.pages); persistSpec(); renderSpec(); });
+    $('#pagesDown').addEventListener('click', () => { state.pages = clamp(state.pages - 2, 4, 1000); els.pages.value = String(state.pages); persistSpec(); renderSpec(); refreshPreflight(); });
+    $('#pagesUp').addEventListener('click', () => { state.pages = clamp(state.pages + 2, 4, 1000); els.pages.value = String(state.pages); persistSpec(); renderSpec(); refreshPreflight(); });
     els.tabCover.addEventListener('click', () => setView('cover'));
     els.tabPage.addEventListener('click', () => setView('page'));
 
@@ -1192,6 +1287,17 @@
     });
     guideInputs().forEach((i) => i.addEventListener('change', drawOverlay));
     $('#fixButton').addEventListener('click', fixAllPages);
+    $('#matchButton').addEventListener('click', () => {
+      const sug = pf.suggestion;
+      if (!sug) return;
+      state.trim = sug.trim;
+      state.bleed = sug.bleed;
+      state.pages = sug.pages;
+      readSpecIntoForm();
+      persistSpec();
+      renderSpec();
+      refreshPreflight();
+    });
     $('#templatePdfButton').addEventListener('click', templatePdf);
     $('#templatePngButton').addEventListener('click', templatePng);
     $('#resetButton').addEventListener('click', () => {

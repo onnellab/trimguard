@@ -44,9 +44,9 @@
 
 <main id="top">
   <section class="intro wrap">
-    <h1>KDP spine and cover size calculator, with a PDF preflight that draws the lines for you.</h1>
+    <h1>KDP spine and cover size calculator, with a PDF preflight.</h1>
     <p class="lead">
-      KDP rejects covers for the wrong spine width, a missing quarter inch of bleed, or art that runs into the trim. Set your trim, page count and paper here and you get the exact spine, full cover size and margin minimums KDP works from. Drop an interior or cover PDF after that and the same lines are drawn over your pages, one page at a time, without the file leaving this tab.
+      KDP rejects covers for the wrong spine width, a missing quarter inch of bleed, or art that runs into the trim. Set your trim, page count and paper below and you get the exact spine, full cover size and margin minimums KDP works from. Drop an interior or cover PDF after that and the same lines are drawn over your pages, page by page, without the file leaving this tab.
     </p>
     <dl class="intro-facts">
       <div><dt>Spine rule</dt><dd>Page count × paper caliper, to the thousandth of an inch</dd></div>
@@ -199,15 +199,16 @@
         </div>
 
         <div class="pf-report">
-          <div class="report-head">
+            <div class="report-head">
             <h3 id="reportTitle">Page report</h3>
             <p class="report-sub" id="reportSub"></p>
+            <button type="button" class="btn btn-quiet match-btn" id="matchButton" hidden></button>
           </div>
           <div class="table-wrap">
             <table class="report-table">
               <caption class="sr-only">Measured page size against the spec, one row per page</caption>
               <thead>
-                <tr><th scope="col">Page</th><th scope="col">Size (in)</th><th scope="col">Difference</th><th scope="col">Status</th></tr>
+                <tr><th scope="col">Page</th><th scope="col">Width</th><th scope="col">Height</th><th scope="col">Difference</th><th scope="col">Status</th></tr>
               </thead>
               <tbody id="reportBody"></tbody>
             </table>
