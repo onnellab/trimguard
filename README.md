@@ -10,7 +10,7 @@ Live: https://onnellab.github.io/trimguard/
 - Draws the cover spread or interior page as a proof sheet with bleed, trim, fold, safe and barcode guides.
 - Reads a print ready PDF in the tab with pdf.js, measures every page box, and overlays the guides. No upload, no server.
 - Reports the ink bounds of the visible page and the effective DPI of the largest image on it.
-- Pro (Gumroad license key, $14 one time): guides on every page, fix all pages into a 0.5 in safe area as a new PDF, and 300 DPI cover templates as PDF and PNG.
+- Pro (Gumroad license key, $9 launch price, one time): guides on every page, fix all pages into a 0.5 in safe area as a new PDF, and 300 DPI cover templates as PDF and PNG.
 
 ## Stack
 

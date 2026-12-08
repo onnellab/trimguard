@@ -8,7 +8,7 @@
   const PRODUCT_ID = 'sxgzFjgAHvcxcwRrGkIBOQ==';
   const PRODUCT_PERMALINK = 'trimguard-pro';
   const PRODUCT_URL = 'https://akinstun.gumroad.com/l/trimguard-pro';
-  const PRICE = '$14';
+  const PRICE = '$9';
   const LICENSE_KEY = 'trimguard.license.v1';
   const SPEC_KEY = 'trimguard.spec.v1';
   const FREE_PAGES = 3;
@@ -438,7 +438,7 @@
   function openLicense(message) {
     const dialog = $('#licenseDialog');
     const lead = $('#dialogLead');
-    lead.textContent = message || ('One payment of ' + PRICE + ', no subscription. Paste the license key from your Gumroad receipt.');
+    lead.textContent = message || ('One payment of ' + PRICE + ' (launch price), no subscription. Paste the license key from your Gumroad receipt.');
     const status = $('#dialogStatus');
     status.textContent = '';
     status.className = 'dialog-status';
