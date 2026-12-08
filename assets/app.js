@@ -480,7 +480,7 @@
       body.set('increment_uses_count', 'false');
       const res = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body });
       const json = await res.json().catch(() => null);
-      if (!res.ok || !json) {
+      if (!json || typeof json.success !== 'boolean') {
         status.textContent = 'Gumroad answered with an error (' + res.status + '). Try again in a moment.';
         status.className = 'dialog-status bad';
         return;
