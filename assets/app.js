@@ -5,6 +5,7 @@
 (function () {
   'use strict';
 
+  const PRODUCT_ID = 'sxgzFjgAHvcxcwRrGkIBOQ==';
   const PRODUCT_PERMALINK = 'trimguard-pro';
   const PRODUCT_URL = 'https://akinstun.gumroad.com/l/trimguard-pro';
   const PRICE = '$14';
@@ -474,7 +475,7 @@
     button.disabled = true;
     try {
       const body = new URLSearchParams();
-      body.set('product_permalink', PRODUCT_PERMALINK);
+      body.set('product_id', PRODUCT_ID);
       body.set('license_key', key);
       body.set('increment_uses_count', 'false');
       const res = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body });
@@ -490,6 +491,7 @@
         return;
       }
       const purchase = json.purchase || {};
+      void PRODUCT_PERMALINK;
       if (purchase.refunded || purchase.chargebacked || purchase.subscription_cancelled) {
         status.textContent = 'This purchase was refunded or reversed, so the key no longer unlocks Pro.';
         status.className = 'dialog-status bad';
@@ -1088,7 +1090,7 @@
       const name = 'trimguard_fixed_' + s.trim.id + '_' + s.pages + 'p.pdf';
       download(new Blob([bytes], { type: 'application/pdf' }), name);
       $('#licenseState').textContent = 'Fixed PDF saved: ' + name + '. ' + (moved
-        ? moved + ' page' + (moved === 1 ? '' : 's') + ' moved into the ' + SAFE_INTERIOR + ' in safe area'
+        ? moved + ' page' + (moved === 1 ? '' : 's') + ' adjusted to sit on the trim inside the ' + SAFE_INTERIOR + ' in safe area'
         : 'every page already sat inside the ' + SAFE_INTERIOR + ' in safe area')
         + ', all pages set to ' + (Math.round((s.trimW + b) * 1000) / 1000) + ' × '
         + (Math.round((s.trimH + b * 2) * 1000) / 1000) + ' in.';
