@@ -205,13 +205,11 @@
             <button type="button" class="btn btn-quiet match-btn" id="matchButton" hidden></button>
           </div>
           <div class="table-wrap">
-            <table class="report-table">
-              <caption class="sr-only">Measured page size against the spec, one row per page</caption>
-              <thead>
-                <tr><th scope="col">Page</th><th scope="col">Width</th><th scope="col">Height</th><th scope="col">Diff</th><th scope="col">Status</th></tr>
-              </thead>
-              <tbody id="reportBody"></tbody>
-            </table>
+            <p class="sr-only" id="reportCaption">Measured page size against the spec, one page per row. Choose a page to draw the guides on it.</p>
+            <div class="report-head-row" aria-hidden="true">
+              <span>Page</span><span>Width</span><span>Height</span><span>Diff</span><span>Status</span>
+            </div>
+            <div id="reportBody" class="report-list" role="group" aria-describedby="reportCaption"></div>
           </div>
 
           <div class="pro-block">

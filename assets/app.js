@@ -645,8 +645,7 @@
       const d = Math.abs(st.dw) >= Math.abs(st.dh) ? st.dw : st.dh;
       const diff = Math.abs(d) < 0.0005 ? '0' : (d > 0 ? '+' : '') + d.toFixed(3);
       const locked = !pro.active && p.n > FREE_PAGES;
-      return '<tr' + (p.n === pf.current ? ' class="is-current"' : '') + '>'
-        + '<td><button type="button" class="page-btn" data-page="' + p.n + '"'
+      return '<button type="button" class="page-btn' + (p.n === pf.current ? ' is-current' : '') + '" data-page="' + p.n + '"'
         + (locked ? ' aria-disabled="true" title="Pro draws every page. Free covers pages 1 to ' + FREE_PAGES + '."' : '')
         + ' aria-label="Page ' + p.n + ', ' + p.w.toFixed(3) + ' by ' + p.h.toFixed(3) + ' inches, ' + st.text + '">'
         + '<span>' + p.n + '</span>'
@@ -654,7 +653,7 @@
         + '<span>' + p.h.toFixed(3) + '</span>'
         + '<span>' + diff + '</span>'
         + '<span class="status ' + st.kind + '">' + st.text + '</span>'
-        + '</button></td></tr>';
+        + '</button>';
     });
     $('#reportBody').innerHTML = rows.join('');
     const bad = pf.pages.filter((p) => pageStatus(p).kind === 'bad').length;
@@ -730,8 +729,7 @@
     $('#prevPage').disabled = n <= 1;
     $('#nextPage').disabled = n >= pf.pages.length;
     $$('.page-btn').forEach((b) => {
-      const row = b.closest('tr');
-      if (row) row.classList.toggle('is-current', Number(b.dataset.page) === n);
+      b.classList.toggle('is-current', Number(b.dataset.page) === n);
     });
     $('#pageFacts').innerHTML = '<div><dt>Reading page</dt><dd>' + n + '</dd></div>';
 
