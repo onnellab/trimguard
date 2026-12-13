@@ -436,7 +436,11 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px 48px; margin-top: 44px; counter-reset: faq;
 }
-.faq > li { border-top: 2px solid var(--line); padding-top: 16px; counter-increment: faq; }
+.faq > li { border-top: 2px solid var(--line); padding-top: 16px; counter-increment: faq; min-width: 0; }
+.faq > li:last-child { grid-column: 1 / -1; }
+.faq > li:last-child p { max-width: 82ch; }
+.faq > li:last-child h3 { max-width: none; }
+.ref-table thead th:first-child, .ref-table tbody th { width: 64px; }
 .faq h3 {
   font-size: 15px; color: var(--text); margin-bottom: 10px; max-width: 34ch;
   padding-left: 26px; position: relative;
