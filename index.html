@@ -3,13 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrimGuard: KDP spine, cover size and PDF preflight</title>
-<meta name="description" content="Work out the exact KDP paperback spine, full cover size, bleed and margin figures for your trim and page count, then check an interior or cover PDF against them in the browser.">
+<title>TrimGuard: Free KDP Spine, Cover Size Calculator &amp; PDF Preflight</title>
+<meta name="description" content="Free browser-side KDP spine width calculator, cover size calculator, and print-ready PDF preflight. Fix KDP margin and bleed errors, resize pages to safe area, and download 300 DPI templates without uploading your manuscript.">
+<meta name="keywords" content="kdp spine calculator, kdp cover size calculator, kdp bleed calculator, kdp margin error fix, kdp pdf preflight, amazon kdp print formatting, kdp paperback cover template, kdp resize your pages error">
+<link rel="canonical" href="https://onnellab.com/trimguard/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="ONNELLAB">
+<meta name="theme-color" content="#0f1418">
+
+<meta property="og:site_name" content="TrimGuard">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onnellab.com/trimguard/">
+<meta property="og:title" content="TrimGuard: Free KDP Spine, Cover Size Calculator &amp; PDF Preflight">
+<meta property="og:description" content="KDP spine width and full cover size from your trim, page count and paper, then a print-ready PDF checked against those numbers in the browser. No upload, no account. $9 Pro fixes pages and exports 300 DPI cover templates.">
+<meta property="og:image" content="https://onnellab.com/trimguard/gumroad_cover_1280x720.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="TrimGuard: KDP spine and cover size calculator with a browser-side PDF preflight">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrimGuard: Free KDP Spine, Cover Size Calculator &amp; PDF Preflight">
+<meta name="twitter:description" content="Work out the KDP spine and full cover size, then check an interior or cover PDF against those figures in the browser. Free check; $9 Pro fixes pages and exports 300 DPI templates.">
+<meta name="twitter:image" content="https://onnellab.com/trimguard/gumroad_cover_1280x720.png">
+<meta name="twitter:image:alt" content="TrimGuard: KDP spine and cover size calculator with a browser-side PDF preflight">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=20261208c">
+<link rel="stylesheet" href="assets/styles.css?v=20261213a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1418'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%231fb6c4' stroke-width='1.5'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%231fb6c4' stroke-width='1.2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrimGuard",
+  "alternateName": "TrimGuard KDP Preflight",
+  "url": "https://onnellab.com/trimguard/",
+  "description": "A browser-side KDP print spec calculator and PDF preflight: spine width, full cover size, bleed, gutter and margin minimums from trim, page count and paper, then an interior or cover PDF checked against those numbers without the file leaving the tab.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Print preflight",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. pdf.js and pdf-lib run in the browser; no upload and no account.",
+  "image": "https://onnellab.com/trimguard/gumroad_cover_1280x720.png",
+  "featureList": [
+    "KDP spine width calculator from page count and paper caliper",
+    "Full cover size calculator with bleed",
+    "Interior page size and gutter margin minimums",
+    "Browser-side PDF preflight with trim, bleed, safe and spine guides",
+    "Page size report for every page in an interior PDF",
+    "Fix all pages to the safe area and export a print-ready PDF",
+    "300 DPI cover template as PDF and PNG"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free check",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Spec sheet, spine and cover figures, guides on pages 1 to 3 and every page measured. No account."
+    },
+    {
+      "@type": "Offer",
+      "name": "TrimGuard Pro",
+      "price": "9",
+      "priceCurrency": "USD",
+      "url": "https://akinstun.gumroad.com/l/trimguard-pro",
+      "availability": "https://schema.org/InStock",
+      "description": "One payment, no subscription: guides on every page, fix all pages to the safe area, and 300 DPI cover templates as PDF and PNG."
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "ONNELLAB",
+    "url": "https://onnellab.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you fix the KDP resize your pages error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KDP compares the page box of every page in the interior PDF with the trim size you picked in the paperback setup, and a mismatch of a few hundredths of an inch is enough to stop the upload. The usual causes are a document set up as A4 or US Letter while the listing says 6 x 9 in, and a PDF assembled from pages of two different sizes. Set the page size to the trim, plus 0.125 in on the top, bottom and outside edges when the interior bleeds, export again, and confirm every page carries the same width and height. TrimGuard's preflight shows the measured size of every page and marks any page that differs from page 1, and its Pro fix writes a new PDF with every page set to that size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum bleed required for Amazon KDP paperbacks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0.125 in (3.2 mm) on the top, bottom and outside edges, and none on the gutter edge. A 6 x 9 in interior with bleed is therefore a 6.125 x 9.25 in PDF page. Covers always need bleed on all four sides: full cover width is 2 x trim width + spine + 0.25 in, and height is trim height + 0.25 in. Anything that should run off the page has to reach past the trim line into that strip, and anything that should stay readable has to sit well inside it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the spine width of a KDP paperback calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Page count multiplied by the thickness of one sheet of the paper you print on: 0.002252 in for black ink on white paper, 0.0025 in for cream, 0.002252 in for standard colour and 0.002347 in for premium colour. A 200 page black and white book on white paper has a 0.450 in spine; the same book on cream comes to 0.500 in. Spine width follows the final page count, so the cover is the last thing you build. Text on the spine needs 79 pages or more, and should stay 0.0625 in clear of each fold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the text safe margin for KDP interiors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inside (gutter) margin: 0.375 in up to 150 pages, 0.5 in from 151 to 300, 0.625 in from 301 to 500, 0.75 in from 501 to 700 and 0.875 in above that. Outside margins need at least 0.25 in, and TrimGuard asks for 0.375 in on a bleeding page so the cut cannot nick text. The text safe zone drawn by the tool is 0.5 in inside the trim, a working recommendation wider than KDP's minimum. On the back cover, keep the barcode area clear: 2 x 1.2 in in the lower right corner, 0.25 in in from the trim."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Amazon KDP reject paperback covers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most often the spine is not the width the final page count and paper produce, because pages changed after the cover was built. After that: no bleed, or art that stops at the trim so the cut leaves white slivers; images under 300 DPI at print size; text or logos within 0.125 in of the trim where the blade can reach them; the barcode area covered; a cover PDF whose page size is not 2 x trim width + spine + 0.25 in by trim height + 0.25 in; fonts not embedded; and printer's or crop marks left in the file."
+      }
+    }
+  ]
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
 <script src="assets/app.js?v=20261208c" defer></script>
@@ -34,6 +152,7 @@
       <a href="#spec">Spec sheet</a>
       <a href="#preflight">Preflight</a>
       <a href="#limits">Scope</a>
+      <a href="#guide">Guide</a>
     </nav>
     <div class="topbar-end">
       <p class="local-note"><span class="pulse" aria-hidden="true"></span>Files stay in this tab</p>
@@ -256,6 +375,82 @@
         </ul>
       </article>
     </div>
+  </section>
+
+  <section id="guide" class="guide wrap" aria-labelledby="guideTitle">
+    <div class="section-head">
+      <p class="step">Guide</p>
+      <h2 id="guideTitle">KDP formatting and error troubleshooting</h2>
+      <p class="section-note">The five failures that send a paperback back to draft, the figures behind them, and where each number comes from. Everything below is the same rule set the spec sheet above calculates from.</p>
+    </div>
+
+    <div class="guide-grid">
+      <div class="guide-block">
+        <h3>Full cover size with bleed, 6 × 9 in, black ink</h3>
+        <div class="table-scroll">
+          <table class="ref-table">
+            <caption>Spine and cover figures to the thousandth of an inch. The spec sheet above recomputes the same rows for any trim, page count and paper.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pages</th>
+                <th scope="col">Spine, white</th>
+                <th scope="col">Spine, cream</th>
+                <th scope="col">Cover, white</th>
+                <th scope="col">Cover, cream</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">100</th><td>0.225 in</td><td>0.250 in</td><td>12.475 × 9.25 in</td><td>12.500 × 9.25 in</td></tr>
+              <tr><th scope="row">150</th><td>0.338 in</td><td>0.375 in</td><td>12.588 × 9.25 in</td><td>12.625 × 9.25 in</td></tr>
+              <tr><th scope="row">200</th><td>0.450 in</td><td>0.500 in</td><td>12.700 × 9.25 in</td><td>12.750 × 9.25 in</td></tr>
+              <tr><th scope="row">250</th><td>0.563 in</td><td>0.625 in</td><td>12.813 × 9.25 in</td><td>12.875 × 9.25 in</td></tr>
+              <tr><th scope="row">300</th><td>0.676 in</td><td>0.750 in</td><td>12.926 × 9.25 in</td><td>13.000 × 9.25 in</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="guide-note">Spine width moves with every page you add or cut, so the cover is the last file you build, after the interior is final.</p>
+      </div>
+
+      <div class="guide-block">
+        <h3>Before you upload</h3>
+        <ul class="check-list">
+          <li>Every interior page the same size: the trim, or the trim plus 0.125 in on three edges when it bleeds.</li>
+          <li>Inside margin at the figure for your page count, and nothing that matters closer than 0.25 in to the trim on the other three sides.</li>
+          <li>Images at 300 DPI at the size they print, fonts embedded.</li>
+          <li>Cover page set to 2 × trim width + spine + 0.25 in, by trim height + 0.25 in, with art running into the bleed.</li>
+          <li>Barcode area left empty: 2 × 1.2 in in the lower right of the back cover, 0.25 in in from the trim.</li>
+          <li>One page in the cover PDF, no crop marks, no printer's marks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="faq">
+      <li>
+        <h3>How do you fix the KDP “resize your pages” error?</h3>
+        <p>KDP compares the page box of every page in the interior PDF with the trim size you picked in the paperback setup, and a mismatch of a few hundredths of an inch is enough to stop the upload. The usual causes are a document set up as A4 or US Letter while the listing says 6 × 9 in, and a PDF assembled from pages of two different sizes.</p>
+        <p>Set the page size to the trim, plus 0.125 in on the top, bottom and outside edges when the interior bleeds, export again, and confirm every page carries the same width and height. The preflight above shows the measured size of every page and marks any page that differs from page 1, and Pro's <em>Fix all pages</em> writes a new PDF with every page set to that size, art pulled into the 0.5 in safe area where it sat too close to the trim.</p>
+      </li>
+      <li>
+        <h3>What is the minimum bleed required for Amazon KDP paperbacks?</h3>
+        <p>0.125 in (3.2 mm) on the top, bottom and outside edges, and none on the gutter edge. A 6 × 9 in interior with bleed is therefore a 6.125 × 9.25 in PDF page. Covers always need bleed on all four sides: full cover width is 2 × trim width + spine + 0.25 in, and height is trim height + 0.25 in.</p>
+        <p>Anything that should run off the page has to reach past the trim line into that strip. Anything that should stay readable has to sit well inside it, because the blade lands near the trim rather than exactly on it.</p>
+      </li>
+      <li>
+        <h3>How is the spine width of a KDP paperback calculated?</h3>
+        <p>Page count × the thickness of one sheet of the paper you print on: 0.002252 in for black ink on white paper, 0.0025 in for cream, 0.002252 in for standard colour and 0.002347 in for premium colour. A 200 page black and white book on white paper has a 0.450 in spine; the same book on cream comes to 0.500 in.</p>
+        <p>Spine width follows the final page count, so the cover is the last thing you build. Text on the spine needs 79 pages or more, and should stay 0.0625 in clear of each fold.</p>
+      </li>
+      <li>
+        <h3>What are the text safe margins for a KDP interior?</h3>
+        <p>Inside (gutter) margin: 0.375 in up to 150 pages, 0.5 in from 151 to 300, 0.625 in from 301 to 500, 0.75 in from 501 to 700 and 0.875 in above that. Outside margins need at least 0.25 in, and this tool asks for 0.375 in on a bleeding page so the cut cannot nick text.</p>
+        <p>The text safe zone drawn here is 0.5 in inside the trim, a working recommendation wider than KDP's minimum. On the back cover, leave the barcode area clear: 2 × 1.2 in in the lower right corner, 0.25 in in from the trim.</p>
+      </li>
+      <li>
+        <h3>Why does Amazon KDP reject a paperback cover?</h3>
+        <p>Most often the spine is not the width the final page count and paper produce, because pages changed after the cover was built. After that: no bleed, or art that stops at the trim so the cut leaves white slivers; images under 300 DPI at print size; text or logos within 0.125 in of the trim where the blade can reach them; and a covered barcode area.</p>
+        <p>Two more are structural. A cover PDF whose page size is not 2 × trim width + spine + 0.25 in by trim height + 0.25 in will fail no matter how good the art is, and so will fonts that are not embedded or printer's marks left in the file.</p>
+      </li>
+    </ol>
   </section>
 </main>
 
